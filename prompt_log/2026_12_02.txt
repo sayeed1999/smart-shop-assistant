@@ -1,0 +1,6 @@
+[2026-12-02T00:00:00+00:00] [product-owner] [prompt]
+Proceed with the meeting notes in the repo at /Users/sayeed_1999/Dev/smart-shop (latest commit: "add client meeting notes"). Locate the meeting notes file (look for meeting_notes or similar), read it, and turn it into a PRD (docs/prd.md) and numbered user stories (docs/stories/R-NN.md) with acceptance criteria. Default to MVP scope unless the notes say the stage is PROD. If anything is ambiguous or blocking, report it as a blocker/open question rather than guessing.
+
+[2026-12-02T00:00:01+00:00] [product-owner] [prompt]
+approve R-01, R-02, R-03, R-04
+
