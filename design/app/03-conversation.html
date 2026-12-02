@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App: Conversation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-01, R-02, R-03, R-04 -->
+<div class="screen flex flex-col bg-gray-50 text-gray-900">
+  <header class="border-b bg-white px-4 py-3 font-semibold">Inventory Assistant</header>
+  <main class="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+    <div class="ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">Which products are out of stock?</div>
+    <div class="max-w-[85%] rounded-lg border bg-white px-3 py-2">Out of stock (2):<ul class="list-disc pl-5"><li>Basmati Rice 5kg</li><li>Mustard Oil 1L</li></ul></div>
+
+    <div class="ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">What do I have in stock?</div>
+    <div class="max-w-[85%] rounded-lg border bg-white px-3 py-2">In stock (5):<ul class="list-disc pl-5"><li>Sugar 1kg: 48</li><li>Lentils 1kg: 30</li><li>Tea Leaves 500g: 9</li><li>Salt 1kg: 7</li><li>Milk Powder 400g: 10</li></ul></div>
+
+    <div class="ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">Which products are running out soon?</div>
+    <div class="max-w-[85%] rounded-lg border bg-white px-3 py-2">Low stock (10 units or fewer):<ul class="list-disc pl-5"><li>Tea Leaves 500g: 9</li><li>Salt 1kg: 7</li><li>Milk Powder 400g: 10</li></ul></div>
+
+    <div class="ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">When will sugar run out?</div>
+    <div class="max-w-[85%] rounded-lg border bg-white px-3 py-2">Predictions are not available. Here are the products that are low now:<ul class="list-disc pl-5"><li>Tea Leaves 500g: 9</li><li>Salt 1kg: 7</li><li>Milk Powder 400g: 10</li></ul></div>
+
+    <div class="ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">What is the weather?</div>
+    <div class="max-w-[85%] rounded-lg border bg-white px-3 py-2">I can only answer: which products are out of stock, which are in stock, and which are low or running out soon.</div>
+
+    <p class="pt-2 text-xs text-gray-400">Other views: <a class="text-blue-600 underline" href="05-no-results.html">No results</a></p>
+  </main>
+  <footer class="border-t bg-white p-3">
+    <div class="flex gap-2">
+      <div class="flex-1">
+        <label class="block text-xs text-gray-500" for="q">Your question</label>
+        <input id="q" class="w-full rounded border px-3 py-2" placeholder="Type a question">
+      </div>
+      <a href="04-error.html" class="self-end rounded bg-blue-600 px-4 py-2 text-white">Send</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

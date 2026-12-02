@@ -1,0 +1,8 @@
+html,body{margin:0;font-family:system-ui,sans-serif}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;background:#fff}
+@media (min-width:500px){
+  body{background:#DDE1E8;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .screen{border-radius:36px;box-shadow:0 12px 40px rgba(20,24,33,.25)}
+}
+@media (max-height:900px){.screen{zoom:.85}}
+@media (max-height:760px){.screen{zoom:.72}}
