@@ -1,0 +1,11 @@
+# Tasks
+- T-01 Foundation + schema and seed | database-engineer | Depends on: - | built
+- T-02 Foundation + core | backend-engineer | Depends on: T-01 | built
+- T-03 Foundation + AI client | ai-engineer | Depends on: T-02 | built
+- T-04 Foundation + web | frontend-engineer | Depends on: - | built
+- T-05 Compose | devops-engineer | Depends on: T-01, T-02, T-03, T-04 | blocked
+- T-06 Inventory lookups | backend-engineer | Depends on: T-01, T-02 | built
+- T-07 Chat tools and ProcessChat | ai-engineer | Depends on: T-03, T-06 | built
+- T-08 Chat endpoint | backend-engineer | Depends on: T-07 | built
+- T-09 Chat screens: start, working, conversation (web) | frontend-engineer | Depends on: T-04 | built
+- T-10 Chat screens: error, no results (web) | frontend-engineer | Depends on: T-09 | built
