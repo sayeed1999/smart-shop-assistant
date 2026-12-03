@@ -12,6 +12,8 @@
 - R-02: tool-call (get_out_of_stock_products)
 - R-03: tool-call (get_in_stock_products)
 - R-04: tool-call (get_low_stock_products)
+- R-08: no AI. Help phrases ("what can you do?", "help") are matched in `api/chat/` before `ProcessChat` and answered with kind `capabilities` (contracts/api.md). Other wordings reach the model and get `unsupported`, whose text also says what the assistant can answer.
+- R-05, R-06, R-07, R-09: no AI (web only).
 
 ## Memory
 - Mode: stateless
@@ -22,7 +24,8 @@
 - Entrypoint: api/ai/service.go
 - Callable: `func (s *Service) ProcessChat(ctx context.Context, message string) (Result, error)`
 - `Service` is built with `ai.New(cfg ai.Config, log *slog.Logger, inv Inventory)`. `Inventory` is an interface: `OutOfStock(ctx) ([]Product, error)`, `InStock(ctx) ([]Product, error)`, `LowStock(ctx) ([]Product, error)`, `Count(ctx) (int, error)`, plus `Threshold() int`; wiring passes the inventory service.
-- `Result` is `{Kind string, Text string, Products []Product, LowStockThreshold int}` matching the POST /v1/chat response.
+- `Result` is `{Kind string, Text string, Products []Product, LowStockThreshold int, PredictionRequested bool}` matching the POST /v1/chat response (`low_stock_threshold` and `prediction_requested` omitted when zero). `LowStockThreshold` is set for `in_stock` and `low_stock`. `PredictionRequested` is true only for `low_stock` with `asks_prediction`.
+- Changed: 2026-12-03 R-09 and design 05, 07, 11: `PredictionRequested` added, `LowStockThreshold` also on `in_stock`, reply texts for unsupported, low-stock none, and prediction updated to contracts/api.md. Built by backend-engineer in T-11 (user asked for no ai-engineer task this round). Tools, prompt, and routing are unchanged.
 - Flow: one provider call with the three tools. If the model returns a tool call, run it once and build the reply text in Go from the rows (texts are in contracts/api.md). No second provider call. If it returns no tool call, return `unsupported`. If `Count` is 0, return `no_data`. Only the first tool call is used.
 - Provider errors map to `ErrTimeout` and `ErrProvider`, which the chat handler turns into 503 and 502.
 

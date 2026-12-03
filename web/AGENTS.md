@@ -5,8 +5,8 @@ Purpose: mobile-friendly chat page where the shop owner asks inventory questions
 Next.js (App Router), React, TypeScript, Tailwind CSS, pnpm.
 
 ## Structure
-- src/app/: routes (one: /)
-- src/components/: UI pieces
+- src/app/: routes (one: /, launch overlay then chat); globals.css: theme colours, keyframes, reduced-motion rule
+- src/components/: LaunchScreen, Header, Welcome, MessageList, ThinkingBubble, ErrorBubble, ProductListCard, CapabilitiesCard, Composer
 - src/lib/api/: one client function per endpoint; types.ts mirrors the contract
 - src/lib/config.ts: only place that reads env
 - src/lib/logger.ts: only place that logs
@@ -21,6 +21,7 @@ Next.js (App Router), React, TypeScript, Tailwind CSS, pnpm.
 ## Conventions
 - Server components by default; `"use client"` only for the chat page state.
 - No AI provider calls from the browser. No login. Conversation lives in state only.
+- Animations are CSS only and respect prefers-reduced-motion. Product lists page 10 at a time on the client.
 - Screens follow ../design/app/.
 
 ## Contracts

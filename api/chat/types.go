@@ -18,3 +18,28 @@ type Request struct {
 }
 
 const maxMessageLen = 500
+
+// Response is the POST /v1/chat 200 body (contracts/api.md).
+type Response struct {
+	Kind                string       `json:"kind"`
+	Text                string       `json:"text"`
+	Products            []ai.Product `json:"products"`
+	LowStockThreshold   int          `json:"low_stock_threshold,omitempty"`
+	PredictionRequested bool         `json:"prediction_requested,omitempty"`
+	Capabilities        []string     `json:"capabilities,omitempty"`
+	Note                string       `json:"note,omitempty"`
+}
+
+func fromResult(r ai.Result) Response {
+	p := r.Products
+	if p == nil {
+		p = []ai.Product{}
+	}
+	return Response{
+		Kind:                r.Kind,
+		Text:                r.Text,
+		Products:            p,
+		LowStockThreshold:   r.LowStockThreshold,
+		PredictionRequested: r.PredictionRequested,
+	}
+}

@@ -24,7 +24,7 @@ func (q *Queries) CountProducts(ctx context.Context) (int64, error) {
 const listInStock = `-- name: ListInStock :many
 SELECT name, quantity FROM products
 WHERE quantity > 0
-ORDER BY name
+ORDER BY name COLLATE NOCASE, name
 `
 
 type ListInStockRow struct {
@@ -58,7 +58,7 @@ func (q *Queries) ListInStock(ctx context.Context) ([]ListInStockRow, error) {
 const listLowStock = `-- name: ListLowStock :many
 SELECT name, quantity FROM products
 WHERE quantity > 0 AND quantity <= ?1
-ORDER BY name
+ORDER BY name COLLATE NOCASE, name
 `
 
 type ListLowStockRow struct {
@@ -92,7 +92,7 @@ func (q *Queries) ListLowStock(ctx context.Context, threshold sql.NullInt64) ([]
 const listOutOfStock = `-- name: ListOutOfStock :many
 SELECT name, quantity FROM products
 WHERE quantity = 0
-ORDER BY name
+ORDER BY name COLLATE NOCASE, name
 `
 
 type ListOutOfStockRow struct {

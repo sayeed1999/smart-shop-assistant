@@ -12,7 +12,7 @@ Go, Echo v5, SQLite (modernc.org/sqlite), sqlc, golang-migrate, openai-go (OpenR
 - queries/: SELECT-only .sql files; gen/: sqlc output, never hand-edited
 - httpx/: error format, request_id, request log, CORS
 - inventory/: out-of-stock, in-stock, low-stock lookups
-- chat/: POST /v1/chat handler
+- chat/: POST /v1/chat handler and the fixed help-phrase ("What can I do?") reply
 - ai/: only code that imports the provider SDK
 
 ## Run (from api/)

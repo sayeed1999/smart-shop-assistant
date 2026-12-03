@@ -1,75 +1,95 @@
-import type { ChatKind, Product } from "@/lib/api/types";
+import type { ReactNode } from "react";
+import type { ChatResponse } from "@/lib/api/types";
+import { CapabilitiesCard } from "./CapabilitiesCard";
+import { ErrorBubble } from "./ErrorBubble";
+import { ProductListCard } from "./ProductListCard";
+import { TextBubble } from "./TextBubble";
+import { ThinkingBubble } from "./ThinkingBubble";
+import { Welcome } from "./Welcome";
 
 export type Message =
   | { id: number; role: "user"; text: string }
-  | {
-      id: number;
-      role: "assistant";
-      text: string;
-      kind: ChatKind;
-      products: Product[];
-    }
+  | { id: number; role: "assistant"; reply: ChatResponse; shown: number }
   | { id: number; role: "pending" }
   | { id: number; role: "failed"; question: string };
 
-const SUGGESTIONS = [
-  "Which products are out of stock?",
-  "What do I have in stock?",
-  "Which products are running low?",
-];
+function UserBubble({ text }: { text: string }) {
+  return (
+    <div className="anim-in-r mb-3 flex justify-end">
+      <div className="max-w-[78%] break-words rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">
+        {text}
+      </div>
+    </div>
+  );
+}
+
+// Icons for empty answers (design/app/11-no-results.html).
+function emptyIcon(reply: ChatResponse) {
+  const svg = (cls: string, width: string, path: ReactNode) => (
+    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${cls}`}>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {path}
+      </svg>
+    </span>
+  );
+  switch (reply.kind) {
+    case "no_data":
+      return svg(
+        "bg-slate-100 text-slate-500",
+        "2",
+        <>
+          <ellipse cx="12" cy="6" rx="8" ry="3" />
+          <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
+        </>,
+      );
+    case "in_stock":
+      return svg("bg-amber-50 text-amber-600", "2", <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />);
+    case "out_of_stock":
+    case "low_stock":
+      return svg("bg-ss-50 text-ss-600", "2.6", <path d="M5 12l5 5 9-10" />);
+    default:
+      return undefined;
+  }
+}
+
+function Answer({ reply, shown, onShowMore }: { reply: ChatResponse; shown: number; onShowMore: () => void }) {
+  if (reply.kind === "capabilities") {
+    return <CapabilitiesCard text={reply.text} items={reply.capabilities ?? []} note={reply.note} />;
+  }
+  if (reply.products.length === 0) return <TextBubble text={reply.text} icon={emptyIcon(reply)} />;
+  return <ProductListCard reply={reply} shown={shown} onShowMore={onShowMore} />;
+}
 
 function Bubble({
   message,
   busy,
   onRetry,
+  onShowMore,
 }: {
   message: Message;
   busy: boolean;
   onRetry: (id: number, question: string) => void;
+  onShowMore: (id: number) => void;
 }) {
-  if (message.role === "user") {
-    return (
-      <div className="ml-auto max-w-[80%] break-words rounded-lg bg-blue-600 px-3 py-2 text-white">
-        {message.text}
-      </div>
-    );
+  switch (message.role) {
+    case "user":
+      return <UserBubble text={message.text} />;
+    case "pending":
+      return <ThinkingBubble />;
+    case "failed":
+      return <ErrorBubble disabled={busy} onRetry={() => onRetry(message.id, message.question)} />;
+    case "assistant":
+      return <Answer reply={message.reply} shown={message.shown} onShowMore={() => onShowMore(message.id)} />;
   }
-  if (message.role === "pending") {
-    return (
-      <div className="inline-block rounded-lg border bg-white px-3 py-2 text-gray-500">
-        Assistant is working...
-      </div>
-    );
-  }
-  if (message.role === "failed") {
-    return (
-      <div className="max-w-[85%] break-words rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-red-800">
-        Something went wrong. Please try again.
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => onRetry(message.id, message.question)}
-          className="mt-2 block w-fit rounded bg-red-600 px-3 py-1 text-white disabled:opacity-50"
-        >
-          Try again
-        </button>
-      </div>
-    );
-  }
-  return (
-    <div className="max-w-[85%] break-words rounded-lg border bg-white px-3 py-2">
-      {message.text}
-      {message.products.length > 0 && (
-        <ul className="list-disc pl-5">
-          {message.products.map((p, i) => (
-            <li key={`${p.name}-${i}`}>
-              {message.kind === "out_of_stock" ? p.name : `${p.name}: ${p.quantity}`}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
 }
 
 export function MessageList({
@@ -77,39 +97,24 @@ export function MessageList({
   busy,
   onPick,
   onRetry,
+  onShowMore,
 }: {
   messages: Message[];
   busy: boolean;
   onPick: (q: string) => void;
   onRetry: (id: number, question: string) => void;
+  onShowMore: (id: number) => void;
 }) {
-  if (messages.length === 0) {
-    return (
-      <>
-        <p className="mt-6 text-center text-gray-600">
-          Ask a question about your inventory. No login needed.
-        </p>
-        <p className="mb-2 mt-6 text-sm text-gray-500">Try asking:</p>
-        <div className="flex flex-col gap-2">
-          {SUGGESTIONS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              disabled={busy}
-              onClick={() => onPick(s)}
-              className="rounded border bg-white px-3 py-2 text-left"
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </>
-    );
-  }
   return (
-    <div className="space-y-3 text-sm">
+    <div>
+      <Welcome compact={messages.length > 0} busy={busy} onPick={onPick} />
+      {messages.length > 0 && (
+        <div className="mb-4 flex justify-center">
+          <span className="rounded-full bg-black/5 px-3 py-1 text-[11px] text-slate-500">Today</span>
+        </div>
+      )}
       {messages.map((m) => (
-        <Bubble key={m.id} message={m} busy={busy} onRetry={onRetry} />
+        <Bubble key={m.id} message={m} busy={busy} onRetry={onRetry} onShowMore={onShowMore} />
       ))}
     </div>
   );

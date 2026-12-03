@@ -5,7 +5,8 @@ export type ChatKind =
   | "in_stock"
   | "low_stock"
   | "unsupported"
-  | "no_data";
+  | "no_data"
+  | "capabilities";
 
 export interface ChatRequest {
   message: string;
@@ -20,7 +21,14 @@ export interface ChatResponse {
   kind: ChatKind;
   text: string;
   products: Product[];
+  /** Present only when kind is in_stock or low_stock. */
   low_stock_threshold?: number;
+  /** Present and true only when kind is low_stock and the user asked when something runs out. */
+  prediction_requested?: boolean;
+  /** Present only when kind is capabilities. */
+  capabilities?: string[];
+  /** Present only when kind is capabilities. */
+  note?: string;
 }
 
 export interface ApiErrorBody {

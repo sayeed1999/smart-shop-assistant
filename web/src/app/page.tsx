@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Composer } from "@/components/Composer";
 import { Header } from "@/components/Header";
+import { LaunchScreen } from "@/components/LaunchScreen";
 import { MessageList, type Message } from "@/components/MessageList";
+import { PAGE_SIZE } from "@/components/ProductListCard";
 import { sendChat } from "@/lib/api/chat";
 
 export default function Home() {
@@ -12,22 +14,18 @@ export default function Home() {
   const nextId = useRef(1);
   const endRef = useRef<HTMLDivElement>(null);
 
+  // Scroll to the newest item when a message is added or resolved, but not on "See more".
+  const scrollKey = messages.map((m) => `${m.id}${m.role}`).join(",");
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: "end" });
-  }, [messages]);
+  }, [scrollKey]);
 
   async function run(q: string, pendingId: number) {
     setBusy(true);
     let reply: Message;
     try {
       const r = await sendChat(q);
-      reply = {
-        id: pendingId,
-        role: "assistant",
-        text: r.text,
-        kind: r.kind,
-        products: r.products,
-      };
+      reply = { id: pendingId, role: "assistant", reply: r, shown: PAGE_SIZE };
     } catch {
       reply = { id: pendingId, role: "failed", question: q };
     }
@@ -54,14 +52,28 @@ export default function Home() {
     void run(question, id);
   }
 
+  // "See more": reveal the next page of an answer that is already loaded. No request.
+  function showMore(id: number) {
+    setMessages((m) =>
+      m.map((x) =>
+        x.id === id && x.role === "assistant"
+          ? { ...x, shown: Math.min(x.shown + PAGE_SIZE, x.reply.products.length) }
+          : x,
+      ),
+    );
+  }
+
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-x-hidden bg-gray-50 text-gray-900">
-      <Header />
-      <main className="flex-1 overflow-y-auto p-4">
-        <MessageList messages={messages} busy={busy} onPick={ask} onRetry={retry} />
-        <div ref={endRef} />
-      </main>
-      <Composer disabled={busy} onSend={ask} />
-    </div>
+    <>
+      <div className="mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-x-hidden bg-[#F4FAF8] text-slate-800">
+        <Header thinking={busy} />
+        <main className="relative flex-1 overflow-y-auto overflow-x-hidden px-4 py-4">
+          <MessageList messages={messages} busy={busy} onPick={ask} onRetry={retry} onShowMore={showMore} />
+          <div ref={endRef} />
+        </main>
+        <Composer disabled={busy} onSend={ask} />
+      </div>
+      <LaunchScreen />
+    </>
   );
 }

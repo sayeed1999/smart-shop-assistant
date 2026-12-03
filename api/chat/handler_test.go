@@ -17,13 +17,17 @@ import (
 )
 
 type stub struct {
-	res ai.Result
-	err error
+	res   ai.Result
+	err   error
+	calls int
 }
 
-func (s stub) ProcessChat(context.Context, string) (ai.Result, error) { return s.res, s.err }
+func (s *stub) ProcessChat(context.Context, string) (ai.Result, error) {
+	s.calls++
+	return s.res, s.err
+}
 
-func do(s stub, body string) *httptest.ResponseRecorder {
+func do(s *stub, body string) *httptest.ResponseRecorder {
 	e := echo.New()
 	e.HTTPErrorHandler = httpx.NewErrorHandler(slog.New(slog.NewTextHandler(io.Discard, nil)))
 	New(s).Register(e)
@@ -35,10 +39,10 @@ func do(s stub, body string) *httptest.ResponseRecorder {
 }
 
 func TestChat(t *testing.T) {
-	ok := stub{res: ai.Result{Kind: "out_of_stock", Text: "Out of stock (1):", Products: []ai.Product{{Name: "A", Quantity: 0}}}}
+	ok := &stub{res: ai.Result{Kind: "out_of_stock", Text: "Out of stock (1):", Products: []ai.Product{{Name: "A", Quantity: 0}}}}
 	cases := []struct {
 		name string
-		s    stub
+		s    *stub
 		body string
 		code int
 		has  string
@@ -47,8 +51,8 @@ func TestChat(t *testing.T) {
 		{"blank", ok, `{"message":"   "}`, 400, "VALIDATION_ERROR"},
 		{"missing", ok, `{}`, 400, "VALIDATION_ERROR"},
 		{"long", ok, `{"message":"` + strings.Repeat("a", 501) + `"}`, 400, "VALIDATION_ERROR"},
-		{"timeout", stub{err: ai.ErrTimeout}, `{"message":"x"}`, 503, "AI_PROVIDER_TIMEOUT"},
-		{"provider", stub{err: ai.ErrProvider}, `{"message":"x"}`, 502, "AI_PROVIDER_ERROR"},
+		{"timeout", &stub{err: ai.ErrTimeout}, `{"message":"x"}`, 503, "AI_PROVIDER_TIMEOUT"},
+		{"provider", &stub{err: ai.ErrProvider}, `{"message":"x"}`, 502, "AI_PROVIDER_ERROR"},
 	}
 	for _, c := range cases {
 		rec := do(c.s, c.body)

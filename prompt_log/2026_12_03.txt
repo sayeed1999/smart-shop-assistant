@@ -51,3 +51,19 @@ At least 2 screens:
    - Out of scope (do NOT design now): Yes/No quick-reply confirmation chips.
 Showing chat states as extra screens, or with simple demo JS in the page, is fine. Follow the wireframe-html skill. Report the files changed.
 
+[2026-12-03T08:44:36+06:00] [architect] [prompt]
+The UI designs in design/ have been revamped with new requirements (see recent commits: "feat: add more requirement to beautify user experience on same agent chatbot" and "design: enhance UI design with beautiful animations for better user journey"). Repo: /Users/sayeed_1999/Dev/smart-shop. Read AGENTS.md, docs/architecture.md, docs/prd.md, docs/stories/, the design/ folder, contracts/, docs/tasks.md and docs/tasks/T-NN.md, and the existing api/ and web/ code.
+
+Your job: work out what changed in the designs/requirements versus what is already implemented, update architecture, contracts (api.md, ai.md if needed) and write new task specs (docs/tasks/T-NN.md, append to docs/tasks.md) for the remaining development work. Target stays prototype; stack and auth are already confirmed — do not re-ask those unless something is genuinely new.
+
+Constraints from the user: only frontend-engineer and backend-engineer tasks should be created for this round. No ai-engineer tasks, no devops tasks, skip QA. If an AI-related change is unavoidable, fold it into a backend task spec or flag it in your RESULT.
+
+In your final RESULT, list each new task ID, its owner (frontend-engineer or backend-engineer), dependencies/order, and a one-line summary, so I can dispatch them.
+
+[2026-12-03T08:47:29+06:00] [frontend-engineer] [prompt]
+Repo: /Users/sayeed_1999/Dev/smart-shop. Implement web tasks T-12, T-13, T-14, T-15 in that order (each depends on the previous; they touch the same components), exactly per docs/tasks/T-12.md..T-15.md, the design/ screens, docs/architecture.md, contracts/api.md and web/AGENTS.md. Build to the contract (including new reply kind `capabilities`, `prediction_requested`, low-stock level on in-stock lists); do not mock or invent endpoints. A backend engineer is implementing T-11 in api/ in parallel — do not touch api/. Run the web build/lint/typecheck after each task. Update each task's status in docs/tasks.md. Do not commit. Report a RESULT block covering all four tasks.
+
+
+[2026-12-03T08:47:29+0600] [backend-engineer] [prompt]
+Repo: /Users/sayeed_1999/Dev/smart-shop. Implement task T-11 exactly per docs/tasks/T-11.md, docs/architecture.md, contracts/api.md, contracts/ai.md and api/AGENTS.md. The user approved that this task edits api/ai/service.go (normally ai-engineer territory) — no ai-engineer is being run this round. Scope: capabilities reply for fixed help phrases (no AI call), prediction_requested flag, low-stock level on in-stock lists, the three updated reply texts, case-insensitive alphabetical sort. Run the backend tests/build. Do not commit. Update docs/tasks.md status for T-11. A frontend engineer is working on web/ in parallel — do not touch web/. Report in your RESULT block.
+

@@ -9,3 +9,8 @@
 - T-08 Chat endpoint | backend-engineer | Depends on: T-07 | built
 - T-09 Chat screens: start, working, conversation (web) | frontend-engineer | Depends on: T-04 | built
 - T-10 Chat screens: error, no results (web) | frontend-engineer | Depends on: T-09 | built
+- T-11 Chat replies for the revamped design | backend-engineer | Depends on: T-08 | built
+- T-12 Launch, welcome, and new look (web) | frontend-engineer | Depends on: T-10 | built
+- T-13 Thinking, error, and "What can I do?" replies (web) | frontend-engineer | Depends on: T-12 | built
+- T-14 Product answer cards (web) | frontend-engineer | Depends on: T-13 | built
+- T-15 Long lists ten at a time (web) | frontend-engineer | Depends on: T-14 | built

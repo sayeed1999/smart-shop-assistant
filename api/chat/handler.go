@@ -38,6 +38,10 @@ func (h *Handler) post(c *echo.Context) error {
 		return httpx.NewValidationError("message must be 1 to 500 characters")
 	}
 
+	if isHelpPhrase(msg) {
+		return c.JSON(http.StatusOK, capabilitiesResponse())
+	}
+
 	res, err := h.svc.ProcessChat(c.Request().Context(), msg)
 	if err != nil {
 		switch {
@@ -48,8 +52,5 @@ func (h *Handler) post(c *echo.Context) error {
 		}
 		return err // handled as 500 INTERNAL_ERROR
 	}
-	if res.Products == nil {
-		res.Products = []ai.Product{}
-	}
-	return c.JSON(http.StatusOK, res)
+	return c.JSON(http.StatusOK, fromResult(res))
 }
