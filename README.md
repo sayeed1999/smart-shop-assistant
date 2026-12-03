@@ -1,9 +1,12 @@
-# AI Inventory Assistant
+# Smart Shop Assistant
+
 Shop owners ask plain-language questions about their inventory (out of stock, in stock, low stock) and read the answers in a chat, from a phone or a computer. Prototype: demo data, no login, read-only.
+
+The project is developed using: [aidlc-agent-crew](https://github.com/sayeed1999/aidlc-agent-crew)
 
 ## Run
 1. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`.
-2. `docker compose up --build`
+2. `docker compose up --build -d` or `podman compose up --build -d` (I use podman, not docker)
 3. Open http://localhost:3000
 
 ## Core flow: ask a question (R-01 to R-04)

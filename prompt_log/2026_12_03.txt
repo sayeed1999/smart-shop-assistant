@@ -1,0 +1,53 @@
+[2026-12-03T00:00:00+0600] [product-owner] [prompt]
+Update the existing PRD (docs/prd.md) and user stories (docs/stories/R-NN.md) for the Smart Shop project in /Users/sayeed_1999/Dev/smart-shop. This is the SAME product/task — do not change existing functional requirements. Add only UI/UX enhancement requirements, per the user's request:
+
+Goal: make the UI fancy and attractive, in the style of the MFS-Next design (reference: /Users/sayeed_1999/Dev/MFS-Next/design/ — look at it for the visual and animation style; exact complex animations are not required).
+
+New requirements (add as new stories or as acceptance criteria on existing stories, whichever fits the write-prd skill conventions; keep numbering consistent):
+1. Splash/open screen: Smart Shop opens with an animated launch screen like the MFS-Next open page.
+2. Chatbot welcome: the chat shows a welcome message with three prefilled suggested questions. The user can tap one without typing; tapping sends that exact text as the user's message.
+3. Typing indicator: between sending a message and the LLM reply, show an animated ". .. ..." thinking indicator.
+4. Quick-reply confirmations (LATER SCOPE / out of current scope): when the bot needs user confirmation, show sample answer chips (e.g. Yes / No) above the chat input; tapping one sends that message. No current requirement needs confirmation, so list this under later scope / out of scope.
+
+Read the existing docs first. Report back which files you changed and the story IDs added or changed.
+
+[2026-12-03T00:05:00+0600] [product-owner] [prompt]
+The user answered (via the question dialog): Q1 approve R-05, R-06, R-07. Q2 keep low-stock level 10. Q3 keep the proposed three suggested-question wordings. Record these: mark R-05, R-06, R-07 APPROVED, close Q2 and Q3 as decided in docs/prd.md. Report the files changed.
+
+[2026-12-03T00:10:00+0600] [product-owner] [prompt]
+The user's own message, verbatim:
+
+"approve R-05, R-06, R-07. additionally, below top 3 questions, there should be a small secondary text ? what can i do like mfs-next, clicking there, agent should reply list of all actions, basically tool call descriptions in human friendly format. that list should also include one more tool call, List all products in stock. If Stock has so many products, the list will show top 10 and ...See more but first fetch all products in frontend but see more helps in rendering"
+
+1. Mark R-05, R-06, R-07 APPROVED (story files + index).
+2. Add the new requirements as new stories (DRAFT), or update existing ones where they fit:
+   - A small secondary "What can I do?" link below the three suggested questions (MFS-Next style). Tapping it makes the assistant reply with a human-friendly list of everything it can do (the tool capabilities).
+   - A new capability: "List all products in stock". The chat shows the first 10 items and a "See more" control. The frontend gets the full list in one fetch; "See more" only reveals more of the already-loaded items, so rendering stays light.
+Report the files changed and the new story IDs.
+
+[2026-12-03T00:15:00+0600] [product-owner] [prompt]
+The user's own message, addressed to @product-owner, verbatim:
+
+"all list that returns more than 10 in result array, so it depends on result size. @product-owner approve R-05, R-06, R-07, R-08, R-09. R-09: in-stock list only, See more shows next 10"
+
+How to read it: the user's first sentence overrides "in-stock list only". R-09 applies to ANY list whose result has more than 10 items (in stock, out of stock, low stock, running out soon). Show the first 10, and each "See more" tap shows the next 10. Lists of 10 or fewer show in full, with no "See more".
+
+1. Set R-05, R-06, R-07, R-08 and R-09 to APPROVED in the story files and the index.
+2. Update R-09 to match the reading above, then close Q2 and Q3 in prd.md.
+Report the files changed.
+
+[2026-12-03T00:20:00+0600] [ui-ux-designer] [prompt]
+Project: /Users/sayeed_1999/Dev/smart-shop. Update the existing designs (design/ folder, one HTML file per screen with shared design/styles.css) for the approved stories R-01 to R-09 (docs/prd.md, docs/stories/). The user approved R-05 to R-09. The functional requirements have not changed; this is a UI/UX upgrade.
+
+Goal: a fancy, polished look like the MFS-Next design. Study /Users/sayeed_1999/Dev/MFS-Next/design/ (read only) for its visual language and animations: colors, gradients, cards, launch screen, motion. Use simple CSS animations; exact complex animations are not required.
+
+At least 2 screens:
+1. Launch screen (R-05): Smart Shop opens with an animated splash like MFS-Next's opening page, then moves to the chat (by click/tap, or by an automatic short redirect).
+2. Chat screen:
+   - R-06: welcome message plus three tappable suggested questions: "Which products are out of stock?", "Which products are in stock?", "Which products are running low?". Tapping one sends that exact text as the user's message.
+   - R-08: below those, a small secondary "What can I do?" link (MFS-Next style). Tapping it makes the assistant reply with a plain-language list of its capabilities (out of stock, list all products in stock, low stock, running out soon), and says it is read-only.
+   - R-07: an animated ". .. ..." thinking indicator between the user's message and the reply.
+   - R-09: any product list with more than 10 results shows the first 10, the total count, and "See more"; each tap shows the next 10 at once (the data is already loaded). Lists of 10 or fewer show in full. Show an example of this.
+   - Out of scope (do NOT design now): Yes/No quick-reply confirmation chips.
+Showing chat states as extra screens, or with simple demo JS in the page, is fine. Follow the wireframe-html skill. Report the files changed.
+
