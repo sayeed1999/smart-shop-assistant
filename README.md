@@ -4,9 +4,11 @@ Shop owners ask plain-language questions about their inventory (out of stock, in
 
 The project is developed using: [aidlc-agent-crew](https://github.com/sayeed1999/aidlc-agent-crew)
 
+The prototype mockups are deployed in: [Smart-Shop-Assistant](https://sayeed1999.github.io/smart-shop-assistant/index.html)
+
 ## Run
 1. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`.
-2. `docker compose up --build -d` or `podman compose up --build -d` (I use podman, not docker)
+2. `docker compose up --build -d` or `podman compose up --build -d` (Note: I use podman, not docker)
 3. Open http://localhost:3000
 
 ## Core flow: ask a question (R-01 to R-04)

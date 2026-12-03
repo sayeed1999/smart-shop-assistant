@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App: Launch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ss:{50:'#EEFBF6',100:'#D3F5E8',200:'#A6EBD2',400:'#2DD4A4',500:'#0EA982',600:'#0B8B6C',700:'#086E56',900:'#043A2E'}}}}}</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+@keyframes logoIn{0%{opacity:0;transform:scale(.4) rotate(-20deg)}60%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+@keyframes tagIn{from{opacity:0;transform:translateY(12px);letter-spacing:.4em}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-18px)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes fadeIn{from{opacity:0}}
+.logo-in{animation:logoIn .8s cubic-bezier(.34,1.56,.64,1) .15s backwards}
+.draw{stroke-dasharray:60;animation:draw .9s ease .55s backwards}
+.halo{animation:halo 1.6s cubic-bezier(.22,1,.36,1) .5s 2 backwards}
+.tag-in{animation:tagIn .7s cubic-bezier(.22,1,.36,1) backwards}
+.orbit{animation:orbit 10s linear infinite}
+.drift{animation:drift 6s ease-in-out infinite}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}
+.fill{animation:fill 3s cubic-bezier(.4,0,.2,1) forwards}
+.fade-in{animation:fadeIn .6s ease 2.4s backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- R-IDs: R-05 -->
+<!-- Built app: this screen plays once per visit and fades into the chat by itself after about 3 seconds. In the mock-up, tap anywhere to continue. -->
+<div class="screen">
+  <a href="02-welcome.html" aria-label="Smart Shop is starting. Tap to open the chat" class="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-ss-500 via-teal-600 to-[#0B2E4A] text-white">
+    <!-- glowing shapes -->
+    <span class="drift pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-emerald-300/30 blur-3xl"></span>
+    <span class="drift pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-sky-400/30 blur-3xl" style="animation-delay:-3s"></span>
+    <span class="orbit pointer-events-none absolute left-1/2 top-1/2 -ml-[180px] -mt-[180px] h-[360px] w-[360px] rounded-full bg-[conic-gradient(from_0deg,rgba(255,255,255,.18),transparent,rgba(255,255,255,.12),transparent)]"></span>
+    <span class="twinkle absolute left-16 top-40 h-2 w-2 rounded-full bg-white/80" style="animation-delay:.3s"></span>
+    <span class="twinkle absolute right-20 top-56 h-1.5 w-1.5 rounded-full bg-emerald-200" style="animation-delay:1.1s"></span>
+    <span class="twinkle absolute bottom-48 left-24 h-1.5 w-1.5 rounded-full bg-sky-200" style="animation-delay:1.7s"></span>
+
+    <!-- logo -->
+    <span class="relative grid h-28 w-28 place-items-center">
+      <span class="halo absolute inset-0 rounded-[34px] bg-white/30"></span>
+      <svg viewBox="0 0 32 32" class="logo-in relative h-24 w-24 drop-shadow-2xl" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#fff"/>
+        <path class="draw" d="M9.5 12.5h13l-1 10.2a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8z" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linejoin="round"/>
+        <path class="draw" d="M13 12.5v-1.8a3 3 0 0 1 6 0v1.8" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linecap="round" style="animation-delay:.9s"/>
+        <path d="M25 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#8B5CF6"/>
+      </svg>
+    </span>
+
+    <span class="tag-in relative mt-7 text-4xl font-extrabold tracking-tight" style="animation-delay:.9s">Smart Shop</span>
+    <span class="tag-in relative mt-2 text-sm font-medium uppercase tracking-[.25em] text-white/80" style="animation-delay:1.15s">Your inventory assistant</span>
+    <span class="tag-in relative mt-4 max-w-[260px] text-center text-sm leading-relaxed text-white/75" style="animation-delay:1.4s">Ask about your stock in plain words.</span>
+
+    <!-- progress: about 3 seconds, then the chat opens -->
+    <span class="absolute bottom-24 left-1/2 h-1 w-32 -translate-x-1/2 overflow-hidden rounded-full bg-white/20">
+      <span class="fill block h-full rounded-full bg-white"></span>
+    </span>
+    <span class="fade-in absolute bottom-14 text-xs font-medium text-white/70">Tap to start</span>
+  </a>
+</div>
+</body>
+</html>

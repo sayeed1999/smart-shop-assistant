@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App: Thinking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ss:{50:'#EEFBF6',100:'#D3F5E8',200:'#A6EBD2',400:'#2DD4A4',500:'#0EA982',600:'#0B8B6C',700:'#086E56',900:'#043A2E'}}}}}</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+@keyframes popR{from{opacity:0;transform:translate(14px,12px) scale(.88)}}
+@keyframes popL{from{opacity:0;transform:translate(-14px,12px) scale(.88)}}
+@keyframes d2{0%,32%{opacity:0}33%,100%{opacity:1}}
+@keyframes d3{0%,65%{opacity:0}66%,100%{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(14,169,130,.25)}50%{box-shadow:0 0 0 6px rgba(14,169,130,0)}}
+.in-r{animation:popR .5s cubic-bezier(.22,1,.36,1) backwards;transform-origin:100% 100%}
+.in-l{animation:popL .55s cubic-bezier(.22,1,.36,1) backwards;transform-origin:0 100%}
+/* thinking dots: cycle ". .. ..." */
+.think span:nth-child(2){animation:d2 1.2s steps(1,end) infinite}
+.think span:nth-child(3){animation:d3 1.2s steps(1,end) infinite}
+.glow{animation:glow 1.6s ease-in-out infinite}
+/* reduced motion: dots stay still (all three visible) */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- R-IDs: R-01, R-06, R-07 -->
+<!-- The owner tapped the first suggested question. While the answer is prepared: thinking bubble shows, suggestions and the typing box are disabled, nothing more is sent. -->
+<div class="screen flex flex-col bg-[#F4FAF8] text-slate-800">
+
+  <header class="relative overflow-hidden bg-gradient-to-br from-ss-500 via-teal-600 to-[#0B3B5A] px-4 pb-4 pt-5 text-white">
+    <div class="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 -left-8 h-32 w-32 rounded-full bg-sky-400/25 blur-2xl"></div>
+    <div class="relative flex items-center gap-3">
+      <svg viewBox="0 0 32 32" class="h-10 w-10 shrink-0 drop-shadow-lg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9.5 12.5h13l-1 10.2a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8z" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 12.5v-1.8a3 3 0 0 1 6 0v1.8" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linecap="round"/><path d="M25 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#8B5CF6"/></svg>
+      <span class="min-w-0 flex-1 leading-tight"><span class="block text-[17px] font-bold tracking-tight">Smart Shop</span><span class="block text-xs text-white/80">Thinking...</span></span>
+      <span class="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium backdrop-blur">Read-only</span>
+    </div>
+  </header>
+
+  <main class="flex flex-1 flex-col-reverse overflow-y-auto px-4 py-4">
+    <div>
+      <!-- welcome stays at the top; suggestions are disabled while waiting -->
+      <div class="mb-5 rounded-3xl bg-white/70 p-4 ring-1 ring-black/5">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></span>
+          <p class="text-[13.5px] leading-snug text-slate-600"><b class="text-slate-800">Hi, I'm your shop assistant.</b> Ask me about your stock in plain words.</p>
+        </div>
+        <div class="mt-3 space-y-1.5 opacity-50" aria-disabled="true">
+          <span class="flex cursor-not-allowed items-center justify-between rounded-xl bg-white px-3 py-2 text-[13px] font-medium text-slate-700 ring-1 ring-slate-200">Which products are out of stock?</span>
+          <span class="flex cursor-not-allowed items-center justify-between rounded-xl bg-white px-3 py-2 text-[13px] font-medium text-slate-700 ring-1 ring-slate-200">Which products are in stock?</span>
+          <span class="flex cursor-not-allowed items-center justify-between rounded-xl bg-white px-3 py-2 text-[13px] font-medium text-slate-700 ring-1 ring-slate-200">Which products are running low?</span>
+          <span class="inline-flex cursor-not-allowed items-center gap-1 px-1 pt-1 text-xs font-medium text-slate-500">What can I do?</span>
+        </div>
+      </div>
+
+      <div class="mb-4 flex justify-center"><span class="rounded-full bg-black/5 px-3 py-1 text-[11px] text-slate-500">Today</span></div>
+
+      <!-- owner's message: the exact suggested text -->
+      <div class="in-r mb-3 flex justify-end" style="animation-delay:.1s">
+        <div class="max-w-[78%] rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">Which products are out of stock?</div>
+      </div>
+
+      <!-- R-07 thinking bubble. Mock-up: tap it to see the answer. -->
+      <div class="in-l mb-1 flex items-end gap-2" style="animation-delay:.45s" role="status">
+        <div class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div>
+        <a href="04-out-of-stock.html" class="glow flex h-11 w-[72px] items-center rounded-2xl rounded-bl-md bg-white px-4 shadow-sm ring-1 ring-ss-200">
+          <span class="sr-only">Smart Shop is thinking</span>
+          <span class="think flex gap-[3px] text-2xl font-black leading-none text-ss-500" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+        </a>
+      </div>
+      <p class="mb-1 ml-9 text-[11px] text-slate-400">Mock-up: tap the bubble for the answer, or <a href="10-error.html" class="font-medium text-rose-500 underline">see a failure</a></p>
+    </div>
+  </main>
+
+  <div class="border-t border-black/5 bg-white/80 px-3 pb-5 pt-2 backdrop-blur">
+    <label for="q" class="block px-3 pb-1 text-[11px] font-medium text-slate-500">Your question</label>
+    <div class="flex items-center gap-2 rounded-full bg-slate-100 py-1.5 pl-4 pr-1.5 opacity-60 ring-1 ring-slate-200">
+      <input id="q" type="text" disabled class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" placeholder="Please wait for the answer">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-slate-300 text-white" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

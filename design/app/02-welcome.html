@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App: Welcome</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ss:{50:'#EEFBF6',100:'#D3F5E8',200:'#A6EBD2',400:'#2DD4A4',500:'#0EA982',600:'#0B8B6C',700:'#086E56',900:'#043A2E'}}}}}</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.95)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.18);opacity:.95}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.rise{animation:rise .75s cubic-bezier(.22,1,.36,1) backwards}
+.orbit{animation:orbit 6s linear infinite}
+.breathe{animation:breathe 3.2s ease-in-out infinite}
+.float{animation:float 4s ease-in-out infinite}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}
+.card-shine{position:relative;overflow:hidden}
+.card-shine::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-120%) skewX(-20deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- R-IDs: R-01, R-05, R-06, R-08 -->
+<!-- New visit: the chat starts with only this welcome message. No earlier questions or answers. -->
+<div class="screen flex flex-col bg-[#F4FAF8] text-slate-800">
+
+  <header class="relative overflow-hidden bg-gradient-to-br from-ss-500 via-teal-600 to-[#0B3B5A] px-4 pb-4 pt-5 text-white">
+    <div class="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 -left-8 h-32 w-32 rounded-full bg-sky-400/25 blur-2xl"></div>
+    <div class="relative flex items-center gap-3">
+      <svg viewBox="0 0 32 32" class="h-10 w-10 shrink-0 drop-shadow-lg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9.5 12.5h13l-1 10.2a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8z" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 12.5v-1.8a3 3 0 0 1 6 0v1.8" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linecap="round"/><path d="M25 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#8B5CF6"/></svg>
+      <span class="min-w-0 flex-1 leading-tight"><span class="block text-[17px] font-bold tracking-tight">Smart Shop</span><span class="block text-xs text-white/80">Inventory assistant</span></span>
+      <span class="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium backdrop-blur">Read-only</span>
+    </div>
+  </header>
+
+  <main class="relative flex flex-1 flex-col overflow-y-auto px-5 pb-3 pt-7">
+    <div class="pointer-events-none absolute left-1/2 top-4 h-64 w-64 -translate-x-1/2 rounded-full bg-ss-400/20 blur-3xl"></div>
+
+    <!-- animated orb -->
+    <div class="rise relative mx-auto h-24 w-24" style="animation-delay:.05s">
+      <div class="breathe absolute -inset-3 rounded-full bg-gradient-to-br from-ss-400/50 to-sky-400/40 blur-xl"></div>
+      <div class="orbit absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#0EA982,#7EE8C6,#38BDF8,#8B5CF6,#0EA982)] p-[3px]"><div class="h-full w-full rounded-full bg-[#F4FAF8]"></div></div>
+      <div class="float absolute inset-[9px] grid place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-xl shadow-ss-500/40">
+        <svg viewBox="0 0 24 24" class="h-9 w-9" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".75"/></svg>
+      </div>
+      <span class="twinkle absolute -right-2 top-1 h-2 w-2 rounded-full bg-ss-400" style="animation-delay:.4s"></span>
+      <span class="twinkle absolute -left-3 bottom-4 h-1.5 w-1.5 rounded-full bg-violet-400" style="animation-delay:1.2s"></span>
+    </div>
+
+    <!-- welcome message from the assistant -->
+    <h1 class="rise relative mt-6 text-center text-[26px] font-bold leading-tight tracking-tight" style="animation-delay:.15s">Hi, I'm your <span class="bg-gradient-to-r from-ss-500 to-sky-600 bg-clip-text text-transparent">shop assistant</span></h1>
+    <p class="rise relative mx-auto mt-2 max-w-[300px] text-center text-sm leading-relaxed text-slate-500" style="animation-delay:.25s">Ask me about your stock in plain words. I can tell you what is out of stock, what you have, and what is running low.</p>
+
+    <div class="rise relative mt-7 flex items-center gap-2 px-1" style="animation-delay:.35s">
+      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-ss-500" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg>
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Try asking</h2>
+    </div>
+
+    <!-- three suggested questions: a tap sends this exact text as the owner's message -->
+    <div class="relative mt-3 space-y-3">
+      <a href="03-thinking.html" class="rise group block rounded-2xl bg-gradient-to-r from-rose-400/50 via-ss-400/40 to-sky-400/50 p-px shadow-lg shadow-ss-500/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ss-500/25 active:scale-[.98]" style="animation-delay:.5s">
+        <span class="card-shine flex items-center gap-3 rounded-[15px] bg-white px-4 py-3.5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M9 10l6 6M15 10l-6 6"/></svg>
+          </span>
+          <span class="min-w-0 flex-1 text-[15px] font-semibold">Which products are out of stock?</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-ss-500 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a href="07-in-stock-list.html" class="rise group block rounded-2xl bg-gradient-to-r from-rose-400/50 via-ss-400/40 to-sky-400/50 p-px shadow-lg shadow-ss-500/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ss-500/25 active:scale-[.98]" style="animation-delay:.65s">
+        <span class="card-shine flex items-center gap-3 rounded-[15px] bg-white px-4 py-3.5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-ss-500 to-teal-600 text-white shadow-md shadow-ss-500/30">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          </span>
+          <span class="min-w-0 flex-1 text-[15px] font-semibold">Which products are in stock?</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-ss-500 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a href="05-more-questions.html" class="rise group block rounded-2xl bg-gradient-to-r from-rose-400/50 via-ss-400/40 to-sky-400/50 p-px shadow-lg shadow-ss-500/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ss-500/25 active:scale-[.98]" style="animation-delay:.8s">
+        <span class="card-shine flex items-center gap-3 rounded-[15px] bg-white px-4 py-3.5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/30">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 7v10h18"/></svg>
+          </span>
+          <span class="min-w-0 flex-1 text-[15px] font-semibold">Which products are running low?</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-ss-500 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- small secondary link (R-08) -->
+    <a href="06-what-can-i-do.html" class="rise relative mx-auto mt-5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-ss-600 transition hover:bg-ss-50" style="animation-delay:.95s">
+      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 17h.01"/></svg>
+      What can I do?
+    </a>
+  </main>
+
+  <div class="border-t border-black/5 bg-white/80 px-3 pb-5 pt-2 backdrop-blur">
+    <label for="q" class="block px-3 pb-1 text-[11px] font-medium text-slate-500">Your question</label>
+    <div class="flex items-center gap-2 rounded-full bg-slate-100 py-1.5 pl-4 pr-1.5 ring-1 ring-slate-200 transition focus-within:ring-2 focus-within:ring-ss-500">
+      <input id="q" type="text" class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" placeholder="Ask about your stock">
+      <a href="03-thinking.html" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-600 text-white shadow-md shadow-ss-500/30 transition active:scale-90"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+    <p class="px-3 pt-1 text-[11px] text-slate-400">An empty question is not sent.</p>
+  </div>
+</div>
+</body>
+</html>

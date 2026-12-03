@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App: No results</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ss:{50:'#EEFBF6',100:'#D3F5E8',200:'#A6EBD2',400:'#2DD4A4',500:'#0EA982',600:'#0B8B6C',700:'#086E56',900:'#043A2E'}}}}}</script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+@keyframes popL{from{opacity:0;transform:translate(-14px,12px) scale(.88)}}
+.in-l{animation:popL .55s cubic-bezier(.22,1,.36,1) backwards;transform-origin:0 100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- R-IDs: R-02, R-03, R-04, R-09 -->
+<!-- Empty answers. No list, so no "See more". The welcome message with its suggestions sits above these (scroll up), drawn as on screens 04 to 10; left out here to keep the empty states in view. -->
+<div class="screen flex flex-col bg-[#F4FAF8] text-slate-800">
+
+  <header class="relative overflow-hidden bg-gradient-to-br from-ss-500 via-teal-600 to-[#0B3B5A] px-4 pb-4 pt-5 text-white">
+    <div class="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 -left-8 h-32 w-32 rounded-full bg-sky-400/25 blur-2xl"></div>
+    <div class="relative flex items-center gap-3">
+      <svg viewBox="0 0 32 32" class="h-10 w-10 shrink-0 drop-shadow-lg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9.5 12.5h13l-1 10.2a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8z" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 12.5v-1.8a3 3 0 0 1 6 0v1.8" fill="none" stroke="#0EA982" stroke-width="2.6" stroke-linecap="round"/><path d="M25 4.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#8B5CF6"/></svg>
+      <span class="min-w-0 flex-1 leading-tight"><span class="block text-[17px] font-bold tracking-tight">Smart Shop</span><span class="block text-xs text-white/80">Inventory assistant</span></span>
+      <span class="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium backdrop-blur">Read-only</span>
+    </div>
+  </header>
+
+  <main class="flex flex-1 flex-col-reverse overflow-y-auto px-4 py-4">
+    <div>
+      <div class="mb-4 flex justify-center"><span class="rounded-full bg-black/5 px-3 py-1 text-[11px] text-slate-500">Today</span></div>
+
+      <div class="mb-3 flex justify-end"><div class="max-w-[78%] rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">Which products are out of stock?</div></div>
+      <div class="mb-4 flex items-end gap-2">
+        <div class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div>
+        <div class="flex max-w-[84%] items-center gap-2.5 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-[14px] shadow-sm ring-1 ring-black/5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ss-50 text-ss-600"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Nothing is out of stock.</div>
+      </div>
+
+      <div class="mb-3 flex justify-end"><div class="max-w-[78%] rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">Which products are running low?</div></div>
+      <div class="mb-4 flex items-end gap-2">
+        <div class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div>
+        <div class="flex max-w-[84%] items-center gap-2.5 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-[14px] shadow-sm ring-1 ring-black/5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ss-50 text-ss-600"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>No products are low.</div>
+      </div>
+
+      <div class="mb-3 flex justify-end"><div class="max-w-[78%] rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">Which products are in stock?</div></div>
+      <div class="mb-4 flex items-end gap-2">
+        <div class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div>
+        <div class="flex max-w-[84%] items-center gap-2.5 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-[14px] shadow-sm ring-1 ring-black/5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-600"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/></svg></span>Nothing is in stock.</div>
+      </div>
+
+      <div class="mb-3 flex justify-end"><div class="max-w-[78%] rounded-2xl rounded-br-md bg-gradient-to-br from-ss-500 to-sky-600 px-3.5 py-2.5 text-[14px] text-white shadow-md shadow-ss-500/25">Which products are in stock?</div></div>
+      <div class="in-l mb-3 flex items-end gap-2" style="animation-delay:.1s">
+        <div class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-700 text-white shadow-md shadow-ss-500/30"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></div>
+        <div class="flex max-w-[84%] items-center gap-2.5 rounded-2xl rounded-bl-md bg-white px-4 py-3 text-[14px] shadow-sm ring-1 ring-black/5"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></span>There is no inventory data.</div>
+      </div>
+
+      <a href="01-launch.html" class="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ss-600 transition hover:bg-ss-50">
+        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        New visit (starts with only the welcome message)
+      </a>
+    </div>
+  </main>
+
+  <div class="border-t border-black/5 bg-white/80 px-3 pb-5 pt-2 backdrop-blur">
+    <label for="q" class="block px-3 pb-1 text-[11px] font-medium text-slate-500">Your question</label>
+    <div class="flex items-center gap-2 rounded-full bg-slate-100 py-1.5 pl-4 pr-1.5 ring-1 ring-slate-200 transition focus-within:ring-2 focus-within:ring-ss-500">
+      <input id="q" type="text" class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" placeholder="Ask about your stock">
+      <a href="03-thinking.html" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-ss-500 to-sky-600 text-white shadow-md shadow-ss-500/30 transition active:scale-90"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
